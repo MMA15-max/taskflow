@@ -1,0 +1,21 @@
+<div class="breadcrumbs"><a routerLink="/produits">Boutique</a><span> / </span> Détail du produit</div>
+@if (produit(); as p) {
+  <div class="detail-layout">
+    <div class="detail-image" [class]="'detail-image ' + p.couleur">
+      <img [src]="p.image" [alt]="p.nom">
+    </div>
+    <div class="detail-information">
+      <span class="section-overline">{{ p.categorie }} · MAISON NOVA</span>
+      <h1>{{ p.nom }}</h1>
+      <div class="detail-rating">★ {{ p.note }} <span>· Notre sélection</span></div>
+      <strong class="detail-price">{{ p.prix | currency:'MAD':'code':'1.0-0' }}</strong>
+      <p class="detail-description">{{ p.description }}</p>
+      <div class="detail-rule"></div>
+      <ul class="detail-features"><li>✓ Sélection tendance</li><li>✓ Style simple et élégant</li><li>✓ Ajout au panier instantané</li></ul>
+      <button type="button" class="button button-dark detail-button" (click)="ajouter()">Ajouter au panier <span aria-hidden="true">+</span></button>
+      <a class="detail-back" routerLink="/produits">← Retour à la collection</a>
+    </div>
+  </div>
+} @else {
+  <div class="empty-search"><h2>Ce produit n'existe pas.</h2><p>Il a peut-être été retiré de la collection.</p><a class="button button-dark" routerLink="/produits">Retour à la boutique</a></div>
+}

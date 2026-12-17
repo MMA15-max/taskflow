@@ -1,0 +1,31 @@
+<div class="breadcrumbs"><a routerLink="/produits">Boutique</a><span> / </span> Mon panier</div>
+<div class="cart-heading"><div><span class="section-overline">MA SÉLECTION</span><h1>Ton panier<span class="title-dot">.</span></h1><p>{{ panier.nombre() }} article(s) sélectionné(s)</p></div></div>
+@if (panier.lignes().length === 0) {
+  <div class="empty-cart"><div class="empty-cart-symbol">🛍</div><h2>Ton panier attend tes favoris.</h2><p>Découvre la collection et ajoute les produits qui te plaisent.</p><a class="button button-dark" routerLink="/produits">Découvrir les produits ↗</a></div>
+} @else {
+  <div class="cart-layout">
+    <div class="cart-list">
+      @for (ligne of panier.lignes(); track ligne.produit.id) {
+        <article class="cart-item">
+          <a [routerLink]="['/produits', ligne.produit.id]" [class]="'cart-thumb ' + ligne.produit.couleur"><img [src]="ligne.produit.image" [alt]="ligne.produit.nom"></a>
+          <div class="cart-item-info">
+            <span class="cart-category">{{ ligne.produit.categorie }}</span>
+            <a class="cart-name" [routerLink]="['/produits', ligne.produit.id]">{{ ligne.produit.nom }}</a>
+            <span class="cart-unit">{{ ligne.produit.prix | currency:'MAD':'code':'1.0-0' }} / unité</span>
+            <button type="button" class="remove-link" (click)="panier.supprimer(ligne.produit.id)">Supprimer</button>
+          </div>
+          <div class="cart-item-actions">
+            <div class="quantity-control" [attr.aria-label]="'Quantité ' + ligne.produit.nom">
+              <button type="button" (click)="panier.diminuer(ligne.produit.id)" aria-label="Diminuer">−</button>
+              <span>{{ ligne.quantite }}</span>
+              <button type="button" (click)="panier.ajouter(ligne.produit)" aria-label="Augmenter">+</button>
+            </div>
+            <strong>{{ ligne.produit.prix * ligne.quantite | currency:'MAD':'code':'1.0-0' }}</strong>
+          </div>
+        </article>
+      }
+      <button type="button" class="clear-cart" (click)="panier.vider()">Vider le panier</button>
+    </div>
+    <aside class="cart-summary"><span class="section-overline">RÉCAPITULATIF</span><h2>Ta sélection</h2><div class="summary-row"><span>Articles</span><span>{{ panier.nombre() }}</span></div><div class="summary-row"><span>Sous-total</span><span>{{ panier.total() | currency:'MAD':'code':'1.0-0' }}</span></div><div class="summary-separator"></div><div class="summary-total"><span>Total</span><strong>{{ panier.total() | currency:'MAD':'code':'1.0-0' }}</strong></div><p class="summary-note">Démo pédagogique : aucun paiement ni commande réelle.</p><a class="button button-dark summary-button" routerLink="/produits">Continuer mes achats ↗</a></aside>
+  </div>
+}

@@ -1,0 +1,17 @@
+<article class="product-card">
+  <a class="product-media" [class]="'product-media ' + produit().couleur" [routerLink]="['/produits', produit().id]" [attr.aria-label]="'Voir ' + produit().nom">
+    @if (produit().etiquette) {
+      <span class="product-badge">{{ produit().etiquette }}</span>
+    }
+    <img [src]="produit().image" [alt]="produit().nom" loading="lazy">
+    <span class="product-open" aria-hidden="true">↗</span>
+  </a>
+  <div class="product-info">
+    <div class="product-subline"><span>{{ produit().categorie }}</span><span>★ {{ produit().note }}</span></div>
+    <a class="product-title" [routerLink]="['/produits', produit().id]">{{ produit().nom }}</a>
+    <div class="product-bottom">
+      <strong>{{ produit().prix | currency:'MAD':'code':'1.0-0' }}</strong>
+      <button class="product-add" type="button" (click)="ajouterAuPanier()" [attr.aria-label]="'Ajouter ' + produit().nom + ' au panier'">+</button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,12 @@
+<div class="announcement-bar"><span>✦</span> Une boutique démo créée avec Angular et beaucoup d'idées <span>✦</span></div>
+<header class="site-header">
+  <a class="brand" routerLink="/produits" aria-label="Maison Nova - accueil"><span class="brand-symbol">✳</span><span>maison<span class="brand-accent">nova</span><small>LES ESSENTIELS AU QUOTIDIEN</small></span></a>
+  <nav class="main-nav" aria-label="Navigation principale">
+    <a routerLink="/produits" routerLinkActive="nav-active">La boutique</a>
+    <a routerLink="/produits" fragment="collection">Nos produits</a>
+    <a routerLink="/panier" routerLinkActive="nav-active" class="mobile-cart-link">Mon panier</a>
+  </nav>
+  <a class="cart-link" routerLink="/panier" aria-label="Voir mon panier"><span class="cart-icon" aria-hidden="true">▱</span> Panier <span class="cart-number">{{ panier.nombre() }}</span></a>
+</header>
+<main><router-outlet /></main>
+<footer class="site-footer"><div class="footer-inner"><div><a class="brand footer-brand" routerLink="/produits"><span class="brand-symbol">✳</span><span>maison<span class="brand-accent">nova</span></span></a><p>Des petits plaisirs pour les grands jours.</p></div><div class="footer-links"><a routerLink="/produits">Collection</a><a routerLink="/panier">Mon panier</a><span>Projet étudiant · Angular 21</span></div></div><div class="footer-bottom">© Maison Nova — Boutique de démonstration. Aucun achat réel.</div></footer>

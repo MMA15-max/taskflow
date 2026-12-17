@@ -1,0 +1,65 @@
+<section class="hero-section">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> Des trouvailles pour ton quotidien</span>
+    <h1>Le bon style.<br><em>Au bon prix.</em></h1>
+    <p>La sélection qui change tout : audio, gaming et accessoires pensés pour un quotidien plus simple.</p>
+    <a class="button button-dark" href="#collection">Explorer la collection <span aria-hidden="true">↗</span></a>
+    <div class="hero-trust"><span class="avatar-stack">★ ★ ★</span><span>Une sélection imaginée pour toi</span></div>
+  </div>
+  <div class="hero-visual">
+    <span class="hero-doodle hero-doodle-one" aria-hidden="true">✳</span>
+    <div class="hero-orbit"></div>
+    <img src="images/casque.svg" alt="Casque audio de la collection Nova" class="hero-product">
+    <div class="hero-price">Dès <strong>219 MAD</strong><span>✦</span></div>
+    <span class="hero-doodle hero-doodle-two" aria-hidden="true">✦</span>
+  </div>
+</section>
+
+<section class="benefits-strip" aria-label="Nos avantages">
+  <app-encart><span icone>✳</span><strong titre>Une collection choisie</strong><p>Des produits utiles et bien pensés.</p></app-encart>
+  <app-encart><span icone>◇</span><strong titre>Petits prix</strong><p>Du style sans se compliquer la vie.</p></app-encart>
+  <app-encart><span icone>↗</span><strong titre>Panier instantané</strong><p>Ajoute et retire en un clic.</p></app-encart>
+</section>
+
+<section id="collection" class="catalogue-section">
+  <div class="section-heading">
+    <div>
+      <span class="section-overline">NOS FAVORIS</span>
+      <h2>La collection <em>Nova.</em></h2>
+      <p>Des essentiels bien choisis, pour tous les jours.</p>
+    </div>
+    <div class="result-count">{{ produitsFiltres().length }} produit(s)</div>
+  </div>
+
+  <div class="catalogue-toolbar">
+    <div class="category-list" aria-label="Choisir une catégorie">
+      @for (cat of categories; track cat) {
+        <button type="button" class="category-chip" [class.active]="categorie() === cat" (click)="categorie.set(cat)">{{ cat }}</button>
+      }
+    </div>
+    <label class="search-field">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" placeholder="Rechercher un produit..." [ngModel]="recherche()" (ngModelChange)="recherche.set($event)" aria-label="Rechercher un produit">
+    </label>
+  </div>
+
+  @if (produitsFiltres().length === 0) {
+    <div class="empty-search">
+      <span class="empty-illustration">⌕</span>
+      <h3>Aucun produit trouvé</h3>
+      <p>Essaie un autre mot ou choisis une autre catégorie.</p>
+      <button type="button" class="button button-dark" (click)="recherche.set(''); categorie.set('Tous')">Tout afficher</button>
+    </div>
+  } @else {
+    <div class="product-grid">
+      @for (p of produitsFiltres(); track p.id) {
+        <app-produit-card [produit]="p" (ajoute)="panier.ajouter($event)" />
+      }
+    </div>
+  }
+</section>
+
+<section class="bottom-banner">
+  <div><span class="section-overline">UN PEU PLUS DE STYLE</span><h2>Le plaisir est dans<br>les petits détails.</h2></div>
+  <a class="button button-light" routerLink="/panier">Voir mon panier <span aria-hidden="true">↗</span></a>
+</section>
